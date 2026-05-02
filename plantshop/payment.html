@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Shop</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header>
+    <!-- Header 1 -->
+    <div class="header-1">
+        <div class="share">
+            <span>follow us : </span>
+            <a href="#" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
+            <a href="#" class="fab fa-instagram"></a>
+            <a href="#" class="fab fa-linkedin"></a>
+        </div>
+        <div class="call">
+            <span> call us : </span>
+            <a href="#">+444-456-7890</a>
+        </div>
+    </div>
+    <!-- Header 3 -->
+    <div class="header-3">
+        <div id="menu-bar" class="fas fa-bars"></div>
+        <nav class="navbar">
+           <a href="index.html">home</a>
+            <a href="category.html">category</a>
+            <a href="product.html">product</a>
+            <a href="deal.html">deal</a>
+            <a href="contact.html">contact</a>
+        </nav>
+        <div class="icons">
+            <a href="#" class="fas fa-shopping-cart"></a>
+            <a href="#" class="fas fa-heart"></a>
+            <a href="#" class="fas fa-user-circle"></a>
+        </div>
+    </div>
+</header>
+<!-- Payment Section -->
+<section id="payment" class="payment">
+  <h2>Payment Section</h2>
+  <p>Complete your purchase securely below:</p>
+  <form>
+    <label for="product">Product:</label><br>
+    <input type="text" id="product" name="product" readonly><br><br>
+
+    <label for="price">Price (per item):</label><br>
+    <input type="text" id="price" name="price" readonly><br><br>
+
+    <label for="quantity">Quantity:</label><br>
+    <input type="text" id="quantity" name="quantity" readonly><br><br>
+
+    <label for="total">Total Amount:</label><br>
+    <input type="text" id="total" name="total" readonly><br><br>
+
+    <label for="name">Full Name:</label><br>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="card">Card Number:</label><br>
+    <input type="text" id="card" name="card" required><br><br>
+
+    <label for="address">Shipping Address:</label><br>
+    <textarea id="address" name="address" required></textarea><br><br>
+
+    <button type="submit" class="btn">Pay Now</button>
+  </form>
+</section>
+<button onclick="alert('Payment successfull!')">payment done</button>
+
+
+<section class="icons-container">
+    <div class="icon">
+        <img src="icon1.jpg" alt="">
+        <div class="content">
+            <h3> free shipping</h3>
+            <p>Free shipping on order</p>
+        </div>
+    </div>
+     <div class="icon">
+        <img src="icon2.jpg" alt="">
+        <div class="content">
+            <h3> 100% money back</h3>
+            <p>you have 30 days to return</p>
+        </div>
+    </div>
+     <div class="icon">
+        <img src="icon3.jpg" alt="">
+        <div class="content">
+            <h3>Payment secure</h3>
+            <p>100% secure payment</p>
+        </div>
+    </div>
+    <div class="icon">
+        <img src="icon4.jpg" alt="">
+        <div class="content">
+            <h3>Support 24/7</h3>
+            <p>contact us any time</p>
+        </div>
+    </div>
+</section>
+
+
+<section class="footer">
+    <div class="box-container">
+        <div class="box">
+            <h3>about us</h3>
+            <p> Welcome to Krish plant shop, your one-stop online destination for bringing nature closer to you. We believe that plants are more than just décor — they are companions that brighten your home, purify the air, and add peace to everyday life.</p>
+<p>We're not just selling plants — we're building a community of plant lovers who want to create greener, healthier, and happier living spaces.
+Let's grow together. 🌿✨</p>
+        </div>
+        <div class="box">
+            <h3>branch locations</h3>
+            <a href="#">india</a>
+            <a href="#">USA</a>
+            <a href="#">japan</a>
+            <a href="#">france</a>
+        </div>
+        <div class="box">
+            <h3>quick links</h3>
+            <a href="#">home</a>
+            <a href="#">category</a>
+            <a href="#">product</a>
+            <a href="#">deal</a>
+            <a href="#">contact</a>
+        </div>
+        <div class="box">
+            <h3>follow us</h3>
+            <a href="#">facebook</a>
+            <a href="#">twitter</a>
+            <a href="#">instagram</a>
+            <a href="#">linkedin</a>
+        </div>
+
+    </div>
+
+    <h1 class="credit"> created by <span> Miss  Krish  </span> | all rights reserved!</h1>
+</section>
+<a href="#home" class="scroll-top"></a>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Get elements
+  const productField = document.getElementById('product');
+  const priceField = document.getElementById('price');
+  const quantityField = document.getElementById('quantity');
+  const totalField = document.getElementById('total');
+  const paymentSection = document.getElementById('paymentForm');
+  const successNotification = document.getElementById('successNotification');
+
+  // Retrieve product data from localStorage
+  const productData = JSON.parse(localStorage.getItem('selectedProduct'));
+
+  if (productData) {
+    const productName = productData.name;
+    const productPrice = parseFloat(productData.price);
+    const quantity = parseInt(productData.qty);
+
+    // Calculate total
+    const totalAmount = (productPrice * quantity).toFixed(2);
+
+    // Fill payment form automatically
+    productField.value = productName;
+    priceField.value = `₹${productPrice}`;
+    quantityField.value = quantity;
+    totalField.value = `₹${totalAmount}`;
+  } else {
+    productField.value = 'No product selected';
+    priceField.value = '-';
+    quantityField.value = '-';
+    totalField.value = '-';
+  }
+
+  // Handle form submission
+  paymentSection.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // Show success notification
+    successNotification.style.display = 'block';
+    setTimeout(() => {
+      successNotification.style.opacity = '1'; // fade in
+    }, 50);
+
+    // Hide after 3 seconds
+    setTimeout(() => {
+      successNotification.style.opacity = '0'; // fade out
+      setTimeout(() => {
+        successNotification.style.display = 'none';
+      }, 500);
+    }, 3000);
+
+    // Reset form after payment
+    paymentSection.reset();
+
+    // Clear localStorage (optional)
+    localStorage.removeItem('selectedProduct');
+  });
+});
+</script>
+
+    
+</body>
+</html>
